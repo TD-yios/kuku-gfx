@@ -59,7 +59,7 @@ fn bug_cr_15_portable_tile_codec_roundtrips_all_entropy_patterns() {
     // 3. Multi-color gradient / high-entropy tile (exercises QoiLz4 / Raw paths)
     let mut noisy = vec![0u8; w * h * 4];
     let mut state = 0x9E37_79B9u32;
-    for chunk in noisy.chunks_exact_mut(4) {
+    for chunk in noisy.as_chunks_mut::<4>().0 {
         state = state.wrapping_mul(1664525).wrapping_add(1013904223);
         chunk[0] = (state >> 24) as u8;
         chunk[1] = (state >> 16) as u8;
